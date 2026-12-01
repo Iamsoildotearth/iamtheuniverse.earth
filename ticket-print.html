@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Am Soil · Printable A4 Journey Tickets (Wick School)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--dg:#223a2c;--gold:#c9a24f;--cream:#f3efe4;--ink:#223a2c;--deep:#18261d}
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+
+/* Screen helper bar (hidden when printing) */
+.print-bar{background:var(--dg);color:#fff;padding:12px 20px;font:13px Arial,Helvetica,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.print-bar button{background:var(--gold);color:#1a1a1a;border:none;padding:8px 18px;border-radius:20px;font:bold 13px Arial,sans-serif;cursor:pointer}
+
+/* A4 Sheet Layout: 4 tickets per page */
+.sheet{width:210mm;min-height:297mm;margin:16px auto;background:#fff;padding:10mm;display:grid;grid-template-rows:repeat(4,1fr);gap:6mm;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+
+/* Individual Ticket */
+.ticket{display:grid;grid-template-columns:1fr 54mm;border:2px solid var(--dg);border-radius:10px;background:var(--cream);overflow:hidden;position:relative}
+
+/* Left Main Ticket Body */
+.ticket-main{padding:5mm 6mm;display:flex;flex-direction:column;justify-content:space-between;border-right:2px dashed var(--gold);position:relative}
+.ticket-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d5ccb8;padding-bottom:2.5mm}
+.kicker{font:bold 8pt Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b4f0e;margin:0}
+.school-tag{font:bold 8pt Arial,Helvetica,sans-serif;background:var(--dg);color:var(--gold);padding:2px 8px;border-radius:10px}
+.ticket-main h1{font-size:15pt;font-weight:normal;margin:2mm 0 1.5mm;color:var(--dg);line-height:1.1}
+.intro-line{font-size:8.8pt;line-height:1.35;margin:0 0 3mm;color:#2c4235}
+
+/* Passenger & Journey Details */
+.details{display:grid;grid-template-columns:1.2fr 1fr;gap:3mm;font-size:8.5pt;background:#fffdf7;padding:2.5mm 3mm;border-left:3px solid var(--gold)}
+.field-line{margin:1mm 0}
+.field-line strong{font:bold 7.5pt Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#6b4f0e;display:block}
+.write-line{display:inline-block;width:100%;border-bottom:1px dotted var(--dg);height:4.5mm}
+
+.footer-note{font:7.5pt Arial,Helvetica,sans-serif;color:#4a5d51;margin-top:2mm}
+
+/* Right Perforated QR & Stamp Stub */
+.ticket-stub{background:var(--dg);color:#fff;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.stub-title{font:bold 7.5pt Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0}
+.qr-box{width:25mm;height:25mm;background:#fff;padding:1.5mm;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.qr-box img{width:100%;height:100%;object-fit:contain;display:block}
+.qr-placeholder{font:bold 6.5pt Arial,sans-serif;color:var(--dg);line-height:1.2}
+.scan-text{font:7pt/1.25 Arial,Helvetica,sans-serif;color:#e8eee9;margin:1mm 0}
+.stamp-box{width:100%;border:1px dashed var(--gold);border-radius:4px;padding:1.5mm;font:6.5pt Arial,Helvetica,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+
+/* Print Rules */
+@page{size:A4 portrait;margin:0}
+@media print{
+  body{background:#fff}
+  .print-bar{display:none}
+  .sheet{margin:0;box-shadow:none;width:210mm;height:297mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <span><strong>Print Tip:</strong> Enable "Background graphics" in your print settings for best results (4 tickets per A4 page).</span>
+  <button onclick="window.print()">Print A4 Tickets</button>
+</div>
+
+<div class="sheet">
+
+  <!-- TICKET 1 -->
+  <article class="ticket">
+    <div class="ticket-main">
+      <div>
+        <div class="ticket-header">
+          <p class="kicker">I Am Soil · Journey Ticket</p>
+          <span class="school-tag">Wick School</span>
+        </div>
+        <h1>Destination: The Living Earth</h1>
+        <p class="intro-line">You have travelled beneath your feet and discovered a hidden world of roots, worms and microbes.</p>
+      </div>
+      <div class="details">
+        <div class="field-line">
+          <strong>Explorer (First Name)</strong>
+          <span class="write-line"></span>
+        </div>
+        <div class="field-line">
+          <strong>Journey Completed</strong>
+          <span>Virtual Soil Adventure</span>
+        </div>
+      </div>
+      <div class="footer-note">
+        <strong>For Parents &amp; Carers:</strong> Scan the QR code to share your child’s artwork or story in our Global Gallery and unlock their <em>Journey Explorer</em> badge!
+      </div>
+    </div>
+    <div class="ticket-stub">
+      <p class="stub-title">Scan to Share</p>
+      <div class="qr-box">
+        <!-- Replace src with your static QR code file (e.g. images/qr-wick.png) -->
+        <img src="images/qr-wick.png" alt="QR code to Wick School I Am Soil page" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="qr-placeholder" style="display:none">Add QR Image:<br>images/qr-wick.png</span>
+      </div>
+      <p class="scan-text">iamtheuniverse.earth<br>/wick.html</p>
+      <div class="stamp-box">Facilitator Stamp</div>
+    </div>
+  </article>
+
+  <!-- TICKET 2 -->
+  <article class="ticket">
+    <div class="ticket-main">
+      <div>
+        <div class="ticket-header">
+          <p class="kicker">I Am Soil · Journey Ticket</p>
+          <span class="school-tag">Wick School</span>
+        </div>
+        <h1>Destination: The Living Earth</h1>
+        <p class="intro-line">You have travelled beneath your feet and discovered a hidden world of roots, worms and microbes.</p>
+      </div>
+      <div class="details">
+        <div class="field-line">
+          <strong>Explorer (First Name)</strong>
+          <span class="write-line"></span>
+        </div>
+        <div class="field-line">
+          <strong>Journey Completed</strong>
+          <span>Virtual Soil Adventure</span>
+        </div>
+      </div>
+      <div class="footer-note">
+        <strong>For Parents &amp; Carers:</strong> Scan the QR code to share your child’s artwork or story in our Global Gallery and unlock their <em>Journey Explorer</em> badge!
+      </div>
+    </div>
+    <div class="ticket-stub">
+      <p class="stub-title">Scan to Share</p>
+      <div class="qr-box">
+        <img src="images/qr-wick.png" alt="QR code to Wick School I Am Soil page" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="qr-placeholder" style="display:none">Add QR Image:<br>images/qr-wick.png</span>
+      </div>
+      <p class="scan-text">iamtheuniverse.earth<br>/wick.html</p>
+      <div class="stamp-box">Facilitator Stamp</div>
+    </div>
+  </article>
+
+  <!-- TICKET 3 -->
+  <article class="ticket">
+    <div class="ticket-main">
+      <div>
+        <div class="ticket-header">
+          <p class="kicker">I Am Soil · Journey Ticket</p>
+          <span class="school-tag">Wick School</span>
+        </div>
+        <h1>Destination: The Living Earth</h1>
+        <p class="intro-line">You have travelled beneath your feet and discovered a hidden world of roots, worms and microbes.</p>
+      </div>
+      <div class="details">
+        <div class="field-line">
+          <strong>Explorer (First Name)</strong>
+          <span class="write-line"></span>
+        </div>
+        <div class="field-line">
+          <strong>Journey Completed</strong>
+          <span>Virtual Soil Adventure</span>
+        </div>
+      </div>
+      <div class="footer-note">
+        <strong>For Parents &amp; Carers:</strong> Scan the QR code to share your child’s artwork or story in our Global Gallery and unlock their <em>Journey Explorer</em> badge!
+      </div>
+    </div>
+    <div class="ticket-stub">
+      <p class="stub-title">Scan to Share</p>
+      <div class="qr-box">
+        <img src="images/qr-wick.png" alt="QR code to Wick School I Am Soil page" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="qr-placeholder" style="display:none">Add QR Image:<br>images/qr-wick.png</span>
+      </div>
+      <p class="scan-text">iamtheuniverse.earth<br>/wick.html</p>
+      <div class="stamp-box">Facilitator Stamp</div>
+    </div>
+  </article>
+
+  <!-- TICKET 4 -->
+  <article class="ticket">
+    <div class="ticket-main">
+      <div>
+        <div class="ticket-header">
+          <p class="kicker">I Am Soil · Journey Ticket</p>
+          <span class="school-tag">Wick School</span>
+        </div>
+        <h1>Destination: The Living Earth</h1>
+        <p class="intro-line">You have travelled beneath your feet and discovered a hidden world of roots, worms and microbes.</p>
+      </div>
+      <div class="details">
+        <div class="field-line">
+          <strong>Explorer (First Name)</strong>
+          <span class="write-line"></span>
+        </div>
+        <div class="field-line">
+          <strong>Journey Completed</strong>
+          <span>Virtual Soil Adventure</span>
+        </div>
+      </div>
+      <div class="footer-note">
+        <strong>For Parents &amp; Carers:</strong> Scan the QR code to share your child’s artwork or story in our Global Gallery and unlock their <em>Journey Explorer</em> badge!
+      </div>
+    </div>
+    <div class="ticket-stub">
+      <p class="stub-title">Scan to Share</p>
+      <div class="qr-box">
+        <img src="images/qr-wick.png" alt="QR code to Wick School I Am Soil page" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="qr-placeholder" style="display:none">Add QR Image:<br>images/qr-wick.png</span>
+      </div>
+      <p class="scan-text">iamtheuniverse.earth<br>/wick.html</p>
