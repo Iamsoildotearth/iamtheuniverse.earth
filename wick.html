@@ -3,196 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Wick School · I Am Soil Journey Ticket</title>
-<meta name="description" content="Share your child's creative response from the Wick School I Am Soil workshop and continue the adventure at home.">
+<title>Wick School Explorers · I Am Soil Stories</title>
+<meta name="description" content="Welcome Wick School parents and carers! Share your child's I Am Soil creation for the moderated Global Gallery and unlock their Journey Explorer badge.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#223a2c">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <style>
-:root{--dg:#223a2c;--gold:#c9a24f;--cream:#f3efe4;--ink:#223a2c;--beige:#e6ddcb;--deep:#18261d}
+:root{--dg:#223a2c;--gold:#c9a24f;--cream:#f3efe4;--ink:#223a2c;--deep:#18261d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.6}
-.w{max-width:940px;margin:0 auto;padding:0 24px}
-p.label{font:bold 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6b4f0e;margin:0 0 14px}
-.top p.label,.dark p.label{color:var(--gold)}
-h1,h2{font-weight:normal;line-height:1.15;margin:0 0 18px}
-h1{font-size:clamp(30px,5.5vw,44px)}
-h2{font-size:clamp(26px,4.5vw,36px)}
-.btn{display:inline-block;background:var(--gold);color:#1a1a1a;font:bold 13px Arial,Helvetica,sans-serif;padding:14px 28px;border-radius:30px;text-decoration:none}
-.alt{background:none;border:2px solid var(--gold);color:var(--ink)}
-nav{background:var(--dg);color:#fff;font:12px Arial,Helvetica,sans-serif;position:sticky;top:0;z-index:5}
-nav .w{display:flex;justify-content:space-between;align-items:center;height:44px}
-nav a{color:#fff;text-decoration:none;margin-left:20px}
-nav .brand{margin-left:0;font-weight:bold;font-size:13px}
-nav .links a{white-space:nowrap}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 16px;border-radius:6px;font:bold 14px Arial,sans-serif;z-index:99}
-.skip:focus{left:8px}
-a:focus-visible,.btn:focus-visible{outline:3px solid #c9a24f;outline-offset:3px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16.5px/1.6 Georgia,'Times New Roman',serif}
+a{color:inherit}
 
-/* Ticket Hero */
-.top{background:var(--dg);color:#fff;padding:48px 0 56px;text-align:center}
-.ticket-box{max-width:640px;margin:0 auto;border:2px dashed var(--gold);border-radius:14px;padding:28px 24px;background:rgba(24,38,29,.65)}
-.ticket-box p{color:#e8eee9;font-size:16px;margin:0 auto 14px;max-width:520px}
-.ticket-meta{font:bold 12px Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:16px}
+/* Header & Navigation */
+.topbar{background:var(--deep);color:#e8eee9;font:12.5px/1.4 Arial,Helvetica,sans-serif;text-align:center;padding:8px 14px;border-bottom:1px solid #2e4a39}
+.topbar span{color:var(--gold);font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+header{background:var(--dg);color:#fff}
+.nav{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:bold 15px Georgia,serif;color:#fff}
+.brand img{width:34px;height:34px;border-radius:50%;background:#fff}
+.menu{display:flex;flex-wrap:wrap;gap:14px;font:13.5px Arial,Helvetica,sans-serif}
+.menu a{text-decoration:none;color:#e8eee9;padding:4px 2px}
+.menu a:hover{color:var(--gold)}
 
-/* Sections & Cards */
-.sec{padding:52px 0;border-bottom:1px solid var(--beige)}
-.upload-box{background:#fffdf7;border-top:4px solid var(--gold);padding:28px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-top:24px}
-.upload-box ul{padding-left:20px;margin:14px 0 22px;font-size:15px}
-.upload-box li{margin-bottom:8px}
-.privacy-note{font:13px/1.5 Arial,Helvetica,sans-serif;background:var(--cream);padding:14px 16px;border-radius:6px;margin-top:18px}
+/* Hero Banner */
+.hero{background:linear-gradient(180deg,var(--dg) 0%,#1b3024 100%);color:#fff;padding:42px 20px 46px;text-align:center;border-bottom:4px solid var(--gold)}
+.hero-inner{max-width:740px;margin:0 auto}
+.school-badge{display:inline-block;background:rgba(201,162,79,.16);border:1px solid var(--gold);color:var(--gold);font:bold 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:20px;margin-bottom:14px}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4.5vw,40px);line-height:1.15;font-weight:normal}
+.hero p{margin:0 auto 24px;font-size:17.5px;line-height:1.55;color:#eef3ef;max-width:620px}
+.btn{display:inline-block;background:var(--gold);color:#1a1a1a;text-decoration:none;font:bold 15.5px/1.2 Arial,Helvetica,sans-serif;padding:15px 28px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .15s ease}
+.btn:hover{background:#d7b467;transform:translateY(-1px)}
+.hero-note{margin:14px 0 0;font:13px Arial,Helvetica,sans-serif;color:#c9d6cd}
 
-/* Parent Hook */
-.dark{background:var(--dg);color:#fff;padding:56px 0}
-.dark p{color:#e8eee9;max-width:640px;font-size:16px}
-.challenge-card{background:rgba(255,255,255,.07);border-left:4px solid var(--gold);padding:20px 24px;margin-top:24px;max-width:680px}
-.challenge-card h3{margin:0 0 8px;font-weight:normal;font-size:20px;color:var(--gold)}
+/* Main Content */
+main{max-width:960px;margin:0 auto;padding:34px 20px 56px}
+.card{background:#fffdf7;border:1px solid #dfd7c4;border-left:5px solid var(--gold);padding:24px 26px;margin-bottom:26px;border-radius:4px}
+.kicker{font:bold 11.5px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6b4f0e;margin:0 0 8px}
+h2{margin:0 0 12px;font-size:25px;font-weight:normal;line-height:1.25;color:var(--dg)}
 
-/* Badge Grid */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
-.card{background:#fffdf7;border-top:3px solid var(--gold);padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:14px}
-.card .tag{font:bold 11px Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#6b4f0e;margin:0 0 6px}
-.card h3{font-weight:normal;font-size:18px;margin:0 0 8px}
-.card p{margin:0}
+/* Soil Squad Strip */
+.squad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.squad-member{background:#f3efe4;border:1px solid #d8cfb8;border-radius:6px;padding:14px 15px}
+.squad-member strong{display:block;color:var(--dg);font-size:15.5px;margin-bottom:4px}
+.squad-member span{font:13.5px/1.45 Arial,Helvetica,sans-serif;color:#354a3e;display:block}
 
-.cta{background:var(--beige);text-align:center;padding:52px 0}
-.cta p{max-width:540px;margin:0 auto 22px;font-size:15px}
-footer{background:var(--deep);color:#cfd8d1;font:12px/1.7 Arial,Helvetica,sans-serif;padding:32px 0}
-footer a{color:var(--gold)}
-footer i{display:block;margin-top:14px;opacity:.7}
-@media(max-width:720px){
-  nav .w{height:auto;padding:4px 8px}
-  nav .brand{display:none}
-  nav .links{display:flex;flex-wrap:wrap;justify-content:center;width:100%}
-  nav .links a{margin:0;padding:13px 9px;font-size:13px}
-}
+/* Steps Grid */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:22px 0 28px}
+.step{background:#fff;border:1px solid #dfd7c4;padding:20px;border-radius:4px}
+.step-num{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--dg);color:var(--gold);font:bold 13px Arial,sans-serif;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:18px;font-weight:normal;color:var(--dg)}
+.step p{margin:0;font-size:15px;line-height:1.5;color:#2f4438}
+
+/* Safeguarding Box */
+.safe-box{background:#eaf1ec;border:1px solid #bfd1c5;padding:22px 24px;border-radius:4px;margin-bottom:28px}
+.safe-box h3{margin:0 0 10px;font-size:19px;font-weight:normal;color:var(--dg)}
+.safe-box ul{margin:0;padding-left:20px}
+.safe-box li{margin-bottom:7px;font-size:15.5px}
+
+/* Bottom CTA */
+.cta-panel{background:var(--dg);color:#fff;padding:30px 24px;text-align:center;border-radius:6px}
+.cta-panel h2{color:#fff;margin-bottom:10px}
+.cta-panel p{max-width:560px;margin:0 auto 20px;color:#e8eee9}
+.secondary-link{display:inline-block;margin-top:14px;color:var(--gold);font:14px Arial,Helvetica,sans-serif}
+
+/* Footer */
+footer{background:var(--deep);color:#d7e0da;padding:32px 20px;font:13.5px/1.6 Arial,Helvetica,sans-serif;text-align:center}
+footer a{color:#e7cf93}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<nav aria-label="Primary">
-  <div class="w">
-    <a class="brand" href="index.html">I Am the Universe</a>
-    <div class="links">
-      <a href="index.html#stories">I Am Soil Stories</a>
-      <a href="gallery.html">Gallery</a>
+<div class="topbar">
+  <span>School Pilot Portal</span> · Welcome families from Wick School
+</div>
+
+<header>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      <img src="images/logo.webp" alt="">
+      <span>I Am the Universe</span>
+    </a>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="stories.html">I Am Soil Stories</a>
+      <a href="gallery.html">Global Gallery</a>
       <a href="growing.html">Growing</a>
-      <a href="teachers.html">Teachers</a>
-      <a href="partnerships.html">Partnerships</a>
-      <a href="index.html#connect">Connect</a>
+      <a href="connect.html">Connect</a>
     </div>
-  </div>
-</nav>
-
-<header class="top">
-  <div class="w">
-    <div class="ticket-box">
-      <p class="label">I Am Soil · Journey Ticket</p>
-      <h1>Welcome, Wick School Explorers!</h1>
-      <p>Your child has travelled beneath their feet on a guided virtual journey into the living world of soil—and created something special to bring home.</p>
-      <div class="ticket-meta">Destination: The Living Earth · Global Gallery</div>
-    </div>
-  </div>
+  </nav>
 </header>
 
-<main id="main">
-  <!-- STEP 1: UPLOAD -->
-  <section class="sec" id="upload">
-    <div class="w">
-      <p class="label">Step 1 · Share Their Creation</p>
-      <h2>Add your child’s work to the Global Gallery</h2>
-      <p>Whether they drew a picture, wrote a poem, told a story or made something from nature, we would love to celebrate it in our online gallery and award their <strong>Journey Explorer</strong> badge.</p>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="school-badge">Wick School · Journey Ticket</div>
+    <h1>Welcome, Wick School Explorers!</h1>
+    <p>Your child has travelled beneath their feet on a virtual journey into the living world of soil. Share their artwork, poem, or story below to join our Global Gallery and unlock their <strong>Journey Explorer</strong> badge.</p>
+    <a class="btn" href="https://tally.so" target="_blank" rel="noopener">Upload Artwork or Writing</a>
+    <p class="hero-note">Takes under 2 minutes · No account or password needed</p>
+  </div>
+</section>
 
-      <div class="upload-box">
-        <h3>How to submit (takes 2 minutes)</h3>
-        <ul>
-          <li>Take a clear photo or scan of your child’s artwork or writing.</li>
-          <li>Enter their <strong>first name only</strong> (or an agreed display name).</li>
-          <li>Tick the parental permission box so we know we can display it safely.</li>
-        </ul>
-
-        <!-- Replace YOUR-FORM-LINK with your Tally.so or Google Form URL -->
-        <a class="btn" href=https://tally.so/r/xVYe2J?school=wick target="_blank" rel="noopener">Upload Artwork or Writing</a>
-
-        <div class="privacy-note">
-          <strong>Safeguarding &amp; Privacy:</strong> Every submission is reviewed by our team before appearing online. We only publish first names (or display names) alongside the work—never surnames, ages or email addresses. You can ask us to remove anything at any time by emailing <a href="mailto:cheryl@iamtheuniverse.earth">cheryl@iamtheuniverse.earth</a>.
-        </div>
+<main>
+  <section class="card">
+    <p class="kicker">From Your Journey Ticket</p>
+    <h2>Who Did Your Child Meet Underground?</h2>
+    <p>On their journey into the living Earth, Wick School pupils met the <strong>Soil Squad</strong>—four tiny heroes that keep our soil alive and healthy:</p>
+    <div class="squad-grid">
+      <div class="squad-member">
+        <strong>Tara Tardigrade</strong>
+        <span>The tough microscopic water-bear who survives almost anything!</span>
+      </div>
+      <div class="squad-member">
+        <strong>Pete Protozoa</strong>
+        <span>The hungry soil hunter helping release nutrients for plant roots.</span>
+      </div>
+      <div class="squad-member">
+        <strong>Fern Fungi</strong>
+        <span>Builder of underground fungal threads that connect trees and plants.</span>
+      </div>
+      <div class="squad-member">
+        <strong>The Pink Bacteria Singers</strong>
+        <span>Tiny musical recyclers turning old leaves into rich, living earth.</span>
       </div>
     </div>
   </section>
 
-  <!-- STEP 2: PARENT HOOK -->
-  <section class="dark" id="discover">
-    <div class="w">
-      <p class="label">Step 2 · For Parents &amp; Carers</p>
-      <h2>Your child’s journey continues at your dinner table</h2>
-      <p>Did you know that almost every bite on your plate has a soil story? The apple in a lunchbox, the bread on the toast rack, the carrots and even the milk in your fridge all depend on billions of tiny living creatures beneath our feet.</p>
-      <p>Your child has just met those soil microbes. Now it’s your turn to explore together.</p>
-
-      <div class="challenge-card">
-        <h3>Two-Minute Family Discovery Challenge</h3>
-        <p>Tonight, choose <strong>one thing you ate today</strong>. Can you trace its story backwards together—from your plate, to the farm, to the roots, worms and fungi in the soil that grew it?</p>
+  <section>
+    <p class="kicker">How It Works</p>
+    <h2>Three Simple Steps to Share</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Take a Clear Photo</h3>
+        <p>Snap a photo in good daylight of your child’s soil drawing, painting, collage, poem, or story.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Send With Permission</h3>
+        <p>Use our short upload form to add your child’s <strong>first name only</strong> and tick parent/carer permission.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Join the Global Gallery</h3>
+        <p>Once reviewed by our team, your child’s work appears in the Global Gallery alongside their Journey Explorer badge.</p>
       </div>
     </div>
   </section>
 
-  <!-- STEP 3: BADGES & NEXT ADVENTURES -->
-  <section class="sec" id="badges">
-    <div class="w">
-      <p class="label">Step 3 · Keep Exploring</p>
-      <h2>Collect more I Am Soil badges at home</h2>
-      <p>Children don’t have to follow one fixed path—they can earn badges by drawing, investigating garden soil, growing a bottle garden or asking brilliant questions.</p>
-
-      <div class="cards">
-        <div class="card">
-          <p class="tag">Badge 1 · First Step</p>
-          <h3>Journey Explorer</h3>
-          <p>Complete the virtual soil journey at school and share your first creative response.</p>
-        </div>
-        <div class="card">
-          <p class="tag">Badge 2 · Hands-On</p>
-          <h3>Soil Detective</h3>
-          <p>Investigate the soil in your garden or local park, or build a <em>Living World in a Jar</em>.</p>
-        </div>
-        <div class="card">
-          <p class="tag">Badge 3 · Observation</p>
-          <h3>Living World Keeper</h3>
-          <p>Share photos of your bottle garden over time and tell us what has changed.</p>
-        </div>
-        <div class="card">
-          <p class="tag">Badge 4 · Words</p>
-          <h3>Soil Storyteller</h3>
-          <p>Write a poem, story or reflection inspired by worms, roots and life underground.</p>
-        </div>
-        <div class="card">
-          <p class="tag">Badge 5 · Curiosity</p>
-          <h3>Curious Earthling</h3>
-          <p>Ask a soil question for our team or take part in a family soil discovery quiz.</p>
-        </div>
-        <div class="card">
-          <p class="tag">Badge 6 · Sharing</p>
-          <h3>Earth Ambassador</h3>
-          <p>Complete three activities and share something you learned with family or friends.</p>
-        </div>
-      </div>
-    </div>
+  <section class="safe-box" aria-labelledby="safeguarding-heading">
+    <h3 id="safeguarding-heading">Our Safeguarding &amp; Privacy Promise</h3>
+    <ul>
+      <li><strong>First names only:</strong> We never publish surnames, ages, classes, or contact details.</li>
+      <li><strong>Human moderation:</strong> Every single submission is checked by Cheryl and our volunteer team before going live.</li>
+      <li><strong>Full parent control:</strong> You can ask us to edit or remove your child’s creation at any time by emailing <a href="mailto:cheryl@iamtheuniverse.earth">cheryl@iamtheuniverse.earth</a>.</li>
+    </ul>
   </section>
 
-  <section class="cta">
-    <div class="w">
-      <p class="label">Explore the Gallery</p>
-      <h2>See creations from young explorers</h2>
-      <p>Visit the Global Gallery to see artwork, poems and bottle gardens shared by children and communities.</p>
-      <a class="btn" href="gallery.html">Visit the Global Gallery</a>
-      <a class="btn alt" href="growing.html">Try Living World in a Jar</a>
-    </div>
+  <section class="cta-panel">
+    <h2>Ready to Share Your Child’s Creation?</h2>
+    <p>Whether it’s a picture of Tara Tardigrade, a soil poem, or a muddy handprint, we would love to celebrate what they discovered.</p>
+    <a class="btn" href="https://tally.so" target="_blank" rel="noopener">Open the Upload Form</a><br>
+    <a class="secondary-link" href="gallery.html">Browse the Global Gallery →</a>
   </section>
 </main>
 
 <footer>
-  <div class="w">
-    <p><strong>I Am the Universe Experience CIC</strong> · Connecting people, soil, nature and the living Earth.</p>
+  <p><strong>I Am the Universe Experience CIC</strong> · Company No. 17394034</p>
+  <p>Questions? Email <a href="mailto:cheryl@iamtheuniverse.earth">cheryl@iamtheuniverse.earth</a> · <a href="privacy.html">Privacy Notice</a></p>
+</footer>
+
+</body>
+</html>
