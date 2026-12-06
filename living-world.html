@@ -26,9 +26,9 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-  .btn {
+  .btn, .btn:visited {
     background: #eab308;
-    color: #1f291e;
+    color: #1f291e !important;
     text-decoration: none;
     padding: 11px 20px;
     border-radius: 8px;
@@ -38,10 +38,16 @@
     cursor: pointer;
     display: inline-block;
   }
-  .btn-outline {
+  .btn:hover {
+    background: #facc15;
+  }
+  .btn-outline, .btn-outline:visited {
     background: rgba(255,255,255,0.15);
-    color: #ffffff;
+    color: #ffffff !important;
     border: 1.5px solid #ffffff;
+  }
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.28);
   }
   .controls {
     max-width: 1100px;
@@ -252,7 +258,7 @@
   <h1>🌱 Living World Jar – Digital Sticker Book</h1>
   <p>Upload a photo of your Living World Jar each week to light up all 10 Microbe Badges in your digital passport and become a Master Living World Creator!</p>
   <div class="header-links">
-    <a href="https://tally.so/r/bZ7qr6" target="_blank">+ Upload This Week's Photo</a>
+    <a href="https://tally.so/r/bZ7qr6" class="btn" target="_blank">+ Upload This Week's Photo</a>
     <a href="gallery.html" class="btn btn-outline">🖼️ View Soil Art Gallery</a>
   </div>
 </header>
@@ -326,7 +332,6 @@ function populateChildDropdown() {
     select.appendChild(opt);
   });
 
-  // Check if URL has ?child=Name to open their passport automatically
   const params = new URLSearchParams(window.location.search);
   const preselected = params.get("child");
   if (preselected && names.includes(preselected)) {
@@ -368,6 +373,3 @@ function renderPassport(childName) {
     : `<div style="margin-top:12px; font-size:13px; color:#5c755e;">Keep uploading weekly photos to light up all 10 badges and unlock your <strong>Master Living World Creator</strong> award!</div>`;
 
   container.style.display = "block";
-  container.innerHTML = `
-    <div class="passport-card">
-      <div class="passport-header">
