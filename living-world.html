@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Living World Jar – Digital Microbe Sticker Book</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f2f6f0;
+    color: #243626;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #3b5e2b;
+    color: #fff;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 8px; font-size: 28px; }
+  header p { margin: 0 auto 18px; max-width: 650px; opacity: 0.92; }
+  .header-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    background: #eab308;
+    color: #1f291e;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn-outline {
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    border: 1.5px solid #ffffff;
+  }
+  .controls {
+    max-width: 1100px;
+    margin: 20px auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #fff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  select {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #bfd1b8;
+    font-size: 14px;
+    background: #fff;
+  }
+
+  /* Digital Sticker Passport Banner */
+  .passport-wrap {
+    max-width: 1100px;
+    margin: 0 auto 24px;
+    padding: 0 20px;
+  }
+  .passport-card {
+    background: #ffffff;
+    border: 2px solid #8ab06c;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .passport-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px dashed #dce7d5;
+    padding-bottom: 12px;
+  }
+  .passport-header h2 {
+    margin: 0;
+    color: #2f4f2f;
+    font-size: 20px;
+  }
+  .passport-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .progress-pill {
+    background: #e8f2e3;
+    color: #2c4a21;
+    font-weight: bold;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+  .download-btn {
+    background: #3b5e2b;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .download-btn:hover { background: #2d4920; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 10px;
+  }
+  .sticker-slot {
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    border: 2px dashed #cbd5c0;
+    background: #f9fbf8;
+    opacity: 0.45;
+    filter: grayscale(100%);
+  }
+  .sticker-slot.unlocked {
+    opacity: 1;
+    filter: none;
+    border: 2px solid #65a30d;
+    background: #f4fce8;
+    box-shadow: 0 2px 6px rgba(101, 163, 13, 0.15);
+  }
+  .sticker-emoji {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .sticker-week {
+    font-size: 11px;
+    font-weight: bold;
+    color: #4b5563;
+    display: block;
+  }
+  .sticker-name {
+    font-size: 11px;
+    font-weight: bold;
+    color: #1f291e;
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+  .creator-banner {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #fef9c3;
+    border: 2px solid #eab308;
+    text-align: center;
+    font-weight: bold;
+    color: #854d0e;
+  }
+
+  /* Timeline Cards */
+  .gallery {
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e1eadc;
+  }
+  .card-img-wrap {
+    position: relative;
+    height: 220px;
+    background: #dce7d5;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .week-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #3b5e2b;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .card-body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .child-name-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c4a21;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: underline;
+  }
+  .jar-location {
+    font-size: 13px;
+    color: #5c755e;
+    margin: 4px 0 10px;
+  }
+  .observation {
+    background: #f7faf5;
+    border-left: 3px solid #7ba05b;
+    padding: 8px 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .badge-earned-strip {
+    font-size: 12px;
+    font-weight: bold;
+    color: #3b5e2b;
+    border-top: 1px solid #edf2ea;
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌱 Living World Jar – Digital Sticker Book</h1>
+  <p>Upload a photo of your Living World Jar each week to light up all 10 Microbe Badges in your digital passport and become a Master Living World Creator!</p>
+  <div class="header-links">
+    <a href="YOUR_TALLY_FORM_URL" class="btn" target="_blank">+ Upload This Week's Photo</a>
+    <a href="index.html" class="btn btn-outline">🖼️ View Soil Art Gallery</a>
+  </div>
+</header>
+
+<div style="padding: 0 20px;">
+  <div class="controls">
+    <label for="childFilter"><strong>Open Sticker Book for:</strong></label>
+    <select id="childFilter" onchange="renderPage()">
+      <option value="all">Everyone's Jars (Public Gallery)</option>
+    </select>
+
+    <label for="weekFilter"><strong>Filter by Week:</strong></label>
+    <select id="weekFilter" onchange="renderPage()">
+      <option value="all">All Weeks</option>
+      <option value="1">Week 1</option>
+      <option value="2">Week 2</option>
+      <option value="3">Week 3</option>
+      <option value="4">Week 4</option>
+      <option value="5">Week 5</option>
+      <option value="6">Week 6</option>
+      <option value="7">Week 7</option>
+      <option value="8">Week 8</option>
+      <option value="9">Week 9</option>
+      <option value="10">Week 10</option>
+    </select>
+  </div>
+</div>
+
+<div class="passport-wrap" id="passportSection" style="display:none;"></div>
+<div class="gallery" id="galleryGrid"></div>
+
+<script>
+const WEEKLY_BADGES = [
+  { week: 1, name: "Pioneer Bacterium", emoji: "🦠" },
+  { week: 2, name: "Condensation Weaver", emoji: "💧" },
+  { week: 3, name: "Sprout Awakener", emoji: "🌱" },
+  { week: 4, name: "Decomposer Fungus", emoji: "🍄" },
+  { week: 5, name: "Springtail Hopper", emoji: "🐜" },
+  { week: 6, name: "Root Explorer", emoji: "🌿" },
+  { week: 7, name: "Oxygen Maker", emoji: "☀️" },
+  { week: 8, name: "Humus Builder", emoji: "🪨" },
+  { week: 9, name: "Ecosystem Balancer", emoji: "⚖️" },
+  { week: 10, name: "Soil Guardian", emoji: "🛡️" }
+];
+
+// Replace with your real approved entries each week
+const JAR_ENTRIES = [
+  {
+    name: "Maya",
+    week: 1,
+    location: "On the sunny kitchen windowsill",
+    changes: "We sealed the jam jar today with moss, a small fern, and damp woodland soil.",
+    photoUrl: "https://unsplash.com"
+  },
+  {
+    name: "Leo",
+    week: 1,
+    location: "On my bedroom bookshelf away from direct sun",
+    changes: "Added three pebbles at the bottom, charcoal, soil, and a tiny piece of bark.",
+    photoUrl: "https://unsplash.com"
+  }
+];
+
+function populateChildDropdown() {
+  const select = document.getElementById("childFilter");
+  const names = [...new Set(JAR_ENTRIES.map(e => e.name))].sort();
+  names.forEach(name => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = `${name}'s Sticker Book`;
+    select.appendChild(opt);
+  });
+
+  // Check if URL has ?child=Name to open their passport automatically
+  const params = new URLSearchParams(window.location.search);
+  const preselected = params.get("child");
+  if (preselected && names.includes(preselected)) {
+    select.value = preselected;
+  }
+}
+
+function selectChild(name) {
+  document.getElementById("childFilter").value = name;
+  document.getElementById("weekFilter").value = "all";
+  renderPage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderPassport(childName) {
+  const container = document.getElementById("passportSection");
+  if (childName === "all") {
+    container.style.display = "none";
+    return;
+  }
+
+  const childEntries = JAR_ENTRIES.filter(e => e.name === childName);
+  const unlockedWeeks = new Set(childEntries.map(e => Number(e.week)));
+  const count = unlockedWeeks.size;
+
+  const slotsHtml = WEEKLY_BADGES.map(b => {
+    const isUnlocked = unlockedWeeks.has(b.week);
+    return `
+      <div class="sticker-slot ${isUnlocked ? "unlocked" : ""}">
+        <span class="sticker-emoji">${b.emoji}</span>
+        <span class="sticker-week">Week ${b.week}</span>
+        <div class="sticker-name">${b.name}</div>
+      </div>
+    `;
+  }).join("");
+
+  const creatorUnlocked = count >= 10
+    ? `<div class="creator-banner">🏆 CONGRATULATIONS ${childName.toUpperCase()}! All 10 Microbe Badges unlocked — You are an official Master Living World Creator!</div>`
+    : `<div style="margin-top:12px; font-size:13px; color:#5c755e;">Keep uploading weekly photos to light up all 10 badges and unlock your <strong>Master Living World Creator</strong> award!</div>`;
+
+  container.style.display = "block";
+  container.innerHTML = `
+    <div class="passport-card">
+      <div class="passport-header">
