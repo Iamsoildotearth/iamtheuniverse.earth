@@ -335,10 +335,27 @@ function downloadPassport(childName) {
     582
   );
 
-  const a = document.createElement("a");
-  a.download = `${childName}-Living-World-Passport.png`;
-  a.href = c.toDataURL("image/png");
-  a.click();
+    c.toBlob(async function(blob) {
+    const fileName = `${childName}-Living-World-Passport.png`;
+    const file = new File([blob], fileName, { type: "image/png" });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: `${childName}'s Living World Passport` });
+        return;
+      } catch (err) {}
+    }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }, "image/png");
+}
+
 }
 
 function renderPage() {
