@@ -104,7 +104,7 @@ footer i{display:block;margin-top:14px;opacity:.7}
     <h1>Living World Jar Digital Sticker Book</h1>
     <p>Upload a photo and one sentence about your Living World Jar each week to light up all 10 Soil Squad badges—earned for careful looking, even when nothing visibly changes.</p>
     <div class="btns">
-      <a href="https://tally.so/r/bZ7qr6" target="_blank">+ Upload This Week's Photo</a>
+      <a href="https://tally.so/r/bZ7qr6" class="btn" target="_blank">+ Upload This Week's Photo</a>
       <a href="gallery.html" class="btn btn-alt">View Global Gallery</a>
     </div>
   </div>
@@ -164,6 +164,13 @@ const WEEKLY_BADGES = [
 
 // Add new weekly jar entries here (Week 0 = Storyteller starter entry before Week 1 jar photo arrives)
 const JAR_ENTRIES = [
+  {
+    name: "Cheryl (Test)",
+    week: 1,
+    location: "On the kitchen windowsill",
+    changes: "I just created it.",
+    photoUrl: "images/cheryl-week-1.jpg"
+  },
   {
     name: "Phoebe",
     week: 0,
@@ -361,3 +368,20 @@ function renderPage() {
           <div>
             <button class="name-btn" onclick="selectChild('${e.name.replace(/'/g, "\\'")}')">${e.name}</button>
             <div class="loc">📍 <strong>Location:</strong> ${e.location}</div>
+            <div class="obs">“${e.changes}”</div>
+          </div>
+          <div class="earned">
+            <img src="${b.img}" alt="${b.name}" onerror="this.style.display='none'">
+            <span>${b.name} · Click name to open passport</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+}
+
+populateChildDropdown();
+renderPage();
+</script>
+</body>
+</html>
