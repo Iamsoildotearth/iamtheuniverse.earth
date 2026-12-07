@@ -161,3 +161,21 @@ ALL_BADGES.forEach(b => {
 const params = new URLSearchParams(window.location.search);
 if (params.get("badge")) sel.value = params.get("badge");
 if (params.get("child")) document.getElementById("childInput").value = params.get("child");
+  if (params.get("date")) document.getElementById("dateInput").value = params.get("date");
+
+function updateCert() {
+  const b = ALL_BADGES.find(x => x.id === sel.value) || ALL_BADGES[0];
+  const name = document.getElementById("childInput").value.trim();
+  const date = document.getElementById("dateInput").value.trim();
+  document.getElementById("displayTitle").textContent = b.title;
+  document.getElementById("displayDesc").textContent = b.desc;
+  document.getElementById("displayImg").src = b.img;
+  document.getElementById("displayName").innerHTML = name ? name : "&nbsp;";
+  document.getElementById("displayDate").innerHTML = date ? date : "&nbsp;";
+}
+
+updateCert();
+</script>
+</body>
+</html>
+
