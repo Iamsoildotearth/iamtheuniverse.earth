@@ -58,12 +58,32 @@
   footer a{color:var(--gold)}
   footer i{display:block;margin-top:14px;opacity:.7}
 
-  @media print{
+   @media print{
+    @page{size:A4 portrait;margin:8mm}
     nav,footer,.toolbar{display:none !important}
-    body{background:none;padding:0}
-    .wrap{padding:0}
-    .sheet{box-shadow:none;width:100%;min-height:270mm;margin:0}
+    html,body{background:none;padding:0;margin:0;height:100%}
+    .wrap{padding:0;margin:0}
+    .sheet{
+      box-shadow:none;
+      width:194mm;
+      height:276mm;
+      min-height:0;
+      padding:10mm 14mm;
+      margin:0 auto;
+      overflow:hidden;
+      page-break-inside:avoid;
+    }
+    .top-brand img{width:50px;height:50px;margin-bottom:4px}
+    .cert-title{font-size:28px;margin-bottom:4px}
+    .award-sub{margin-bottom:6px}
+    .child-line{font-size:26px;margin:2px auto 8px}
+    .badge-zone{width:76mm;height:76mm;padding:6px;margin:4px auto}
+    .badge-zone img{width:68mm;height:68mm}
+    .achievement-name{font-size:21px;margin:6px 0 4px}
+    .achievement-desc{font-size:13.5px;margin-bottom:8px}
+    .sig-row{margin-top:6px;padding-top:6px}
   }
+
 </style>
 </head>
 <body>
